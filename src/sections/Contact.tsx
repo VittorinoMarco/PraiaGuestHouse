@@ -1,14 +1,32 @@
 import { useState } from "react"
-import { ExternalLink, MapPin, Send } from "lucide-react"
+import { ExternalLink, MapPin, MessageCircle, Send } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import {
+  buildWhatsAppUrl,
+  CONTACT_EMAIL,
+} from "@/config/contact"
 import { apartments } from "@/data/apartments"
+
+const whatsappHref = buildWhatsAppUrl()
 
 export function Contact() {
   const [submitted, setSubmitted] = useState(false)
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
+    const form = e.currentTarget
+    const fd = new FormData(form)
+    const name = String(fd.get("name") ?? "").trim()
+    const email = String(fd.get("email") ?? "").trim()
+    const message = String(fd.get("message") ?? "").trim()
+    const subject = encodeURIComponent(
+      `Contatto da ${name} — Praia Guest House`
+    )
+    const body = encodeURIComponent(
+      `Nome: ${name}\nEmail di risposta: ${email}\n\nMessaggio:\n${message}`
+    )
+    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`
     setSubmitted(true)
   }
 
@@ -58,12 +76,33 @@ export function Contact() {
               <p className="text-sm text-stone-500">
                 Domande? Richieste particolari? Contattaci.
               </p>
+              <p className="text-sm text-stone-600 pt-1">
+                <a
+                  href={`mailto:${CONTACT_EMAIL}`}
+                  className="text-sky-700 hover:text-sky-800 underline underline-offset-2"
+                >
+                  {CONTACT_EMAIL}
+                </a>
+              </p>
             </CardHeader>
             <CardContent>
               {submitted ? (
-                <p className="text-sky-600 font-medium">
-                  Grazie! Il tuo messaggio è stato inviato. Ti risponderemo al più presto.
-                </p>
+                <div className="space-y-2">
+                  <p className="text-sky-600 font-medium">
+                    Grazie! Dovrebbe aprirsi il tuo programma di posta per
+                    completare l&apos;invio. Ti risponderemo al più presto.
+                  </p>
+                  <p className="text-sm text-stone-500">
+                    In alternativa scrivi a{" "}
+                    <a
+                      href={`mailto:${CONTACT_EMAIL}`}
+                      className="text-sky-700 underline underline-offset-2"
+                    >
+                      {CONTACT_EMAIL}
+                    </a>
+                    .
+                  </p>
+                </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-4">
                   <div>
@@ -72,6 +111,7 @@ export function Contact() {
                     </label>
                     <input
                       id="name"
+                      name="name"
                       type="text"
                       required
                       className="w-full rounded-lg border border-stone-200 px-4 py-2 text-sm focus:border-sky-500 focus:ring-1 focus:ring-sky-500 outline-none"
@@ -84,6 +124,7 @@ export function Contact() {
                     </label>
                     <input
                       id="email"
+                      name="email"
                       type="email"
                       required
                       className="w-full rounded-lg border border-stone-200 px-4 py-2 text-sm focus:border-sky-500 focus:ring-1 focus:ring-sky-500 outline-none"
@@ -96,6 +137,7 @@ export function Contact() {
                     </label>
                     <textarea
                       id="message"
+                      name="message"
                       rows={4}
                       required
                       className="w-full rounded-lg border border-stone-200 px-4 py-2 text-sm focus:border-sky-500 focus:ring-1 focus:ring-sky-500 outline-none resize-none"
@@ -105,6 +147,16 @@ export function Contact() {
                   <Button type="submit" className="w-full">
                     <Send className="h-4 w-4 mr-2" />
                     Invia messaggio
+                  </Button>
+                  <Button variant="outline" className="w-full" asChild>
+                    <a
+                      href={whatsappHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <MessageCircle className="h-4 w-4" />
+                      Scrivi su WhatsApp a Giuseppe
+                    </a>
                   </Button>
                 </form>
               )}

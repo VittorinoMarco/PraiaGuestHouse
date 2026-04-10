@@ -1,6 +1,8 @@
 import { useState, useEffect } from "react"
-import { Menu, X } from "lucide-react"
+import { createPortal } from "react-dom"
+import { Menu, MessageCircle, X } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { buildWhatsAppUrl } from "@/config/contact"
 import { cn } from "@/lib/utils"
 
 const navLinks = [
@@ -9,6 +11,8 @@ const navLinks = [
   { href: "#recensioni", label: "Recensioni" },
   { href: "#contatti", label: "Contatti" },
 ]
+
+const whatsappHref = buildWhatsAppUrl()
 
 export function Header() {
   const [open, setOpen] = useState(false)
@@ -20,7 +24,76 @@ export function Header() {
     return () => window.removeEventListener("scroll", onScroll)
   }, [])
 
+  useEffect(() => {
+    if (!open) return
+    const prev = document.body.style.overflow
+    document.body.style.overflow = "hidden"
+    return () => {
+      document.body.style.overflow = prev
+    }
+  }, [open])
+
   const isOverHero = !scrolled
+
+  const mobileMenu =
+    open &&
+    createPortal(
+      <div
+        className="fixed inset-0 z-[100] md:hidden"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Menu di navigazione"
+      >
+        <button
+          type="button"
+          className="absolute inset-0 bg-stone-900/45 motion-reduce:animate-none animate-[pg-menu-backdrop_0.3s_ease-out_both]"
+          aria-label="Chiudi menu"
+          onClick={() => setOpen(false)}
+        />
+        <div
+          className="absolute inset-3 sm:inset-5 flex flex-col rounded-2xl bg-[#FAF9F7] shadow-xl ring-1 ring-stone-200/60 motion-reduce:animate-none animate-[pg-menu-panel_0.3s_ease-out_both]"
+        >
+          <div className="flex justify-end p-4">
+            <button
+              type="button"
+              className="p-2 rounded-lg text-stone-600 hover:bg-stone-200/60 transition-colors"
+              onClick={() => setOpen(false)}
+              aria-label="Chiudi menu"
+            >
+              <X size={28} strokeWidth={1.5} />
+            </button>
+          </div>
+          <nav className="flex-1 flex flex-col items-center justify-center gap-1 px-8 pb-16 -mt-8">
+            {navLinks.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                onClick={() => setOpen(false)}
+                className="py-3 text-lg font-light text-stone-800 hover:text-sky-700 transition-colors w-full text-center"
+              >
+                {link.label}
+              </a>
+            ))}
+            <a
+              href={whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setOpen(false)}
+              className="mt-4 inline-flex items-center justify-center gap-2 py-3 px-6 text-lg font-light text-emerald-800 hover:text-emerald-900 transition-colors"
+            >
+              <MessageCircle className="h-6 w-6 shrink-0" strokeWidth={1.5} />
+              WhatsApp — Giuseppe
+            </a>
+            <Button asChild className="mt-8 min-w-[240px]">
+              <a href="#strutture" onClick={() => setOpen(false)}>
+                Scopri gli appartamenti
+              </a>
+            </Button>
+          </nav>
+        </div>
+      </div>,
+      document.body
+    )
 
   return (
     <header
@@ -77,33 +150,14 @@ export function Header() {
             isOverHero ? "text-white" : "text-stone-600"
           )}
           onClick={() => setOpen(!open)}
-          aria-label="Menu"
+          aria-expanded={open}
+          aria-label={open ? "Chiudi menu" : "Apri menu"}
         >
           {open ? <X size={24} /> : <Menu size={24} />}
         </button>
       </div>
 
-      {open && (
-        <div className="md:hidden absolute top-full left-0 right-0 bg-white border-b border-stone-200 shadow-lg py-4 px-4">
-          <nav className="flex flex-col gap-2">
-            {navLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                onClick={() => setOpen(false)}
-                className="py-2 text-stone-600 hover:text-stone-900"
-              >
-                {link.label}
-              </a>
-            ))}
-            <Button asChild className="mt-2">
-              <a href="#strutture" onClick={() => setOpen(false)}>
-                Scopri gli appartamenti
-              </a>
-            </Button>
-          </nav>
-        </div>
-      )}
+      {mobileMenu}
     </header>
   )
 }
