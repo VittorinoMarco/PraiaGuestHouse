@@ -12,6 +12,7 @@ import {
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Separator } from "@/components/ui/separator"
+import { buildWhatsAppUrl } from "@/config/contact"
 import type { Apartment } from "@/data/apartments"
 
 interface ApartmentDetailProps {
@@ -175,11 +176,11 @@ export function ApartmentDetail({ apartment }: ApartmentDetailProps) {
 
             <Button asChild size="lg" className="w-full sm:w-auto">
               <a
-                href={apartment.bookingUrl}
+                href={buildWhatsAppUrl(apartment.whatsappBookingMessage)}
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Prenota su Booking.com
+                Prenota
               </a>
             </Button>
           </div>

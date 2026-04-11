@@ -2,6 +2,7 @@ import { Users, Maximize2, Star, ArrowRight } from "lucide-react"
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
+import { buildWhatsAppUrl } from "@/config/contact"
 import { apartments } from "@/data/apartments"
 
 export function Structures() {
@@ -78,11 +79,11 @@ export function Structures() {
               <CardFooter className="flex-col sm:flex-row gap-4 pt-2">
                 <Button asChild className="w-full sm:w-auto font-medium">
                   <a
-                    href={apt.bookingUrl}
+                    href={buildWhatsAppUrl(apt.whatsappBookingMessage)}
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    Prenota su Booking.com
+                    Prenota
                   </a>
                 </Button>
                 <Button asChild variant="outline" className="w-full sm:w-auto font-light border-stone-200">

@@ -1,5 +1,5 @@
 import { useState } from "react"
-import { ExternalLink, MapPin, MessageCircle, Send } from "lucide-react"
+import { MapPin, MessageCircle, Send } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import {
@@ -38,8 +38,8 @@ export function Contact() {
             Contatti e prenotazioni
           </h2>
           <p className="text-stone-500 font-light max-w-2xl">
-            Prenota direttamente su Booking.com per la migliore tariffa garantita.
-            Per domande, puoi inviarci un messaggio.
+            Per prenotare una struttura usa WhatsApp con il messaggio già impostato, oppure
+            scrivici per qualsiasi domanda.
           </p>
         </div>
 
@@ -57,12 +57,11 @@ export function Contact() {
                 <CardContent>
                   <Button asChild className="w-full sm:w-auto">
                     <a
-                      href={apt.bookingUrl}
+                      href={buildWhatsAppUrl(apt.whatsappBookingMessage)}
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      Prenota su Booking.com
-                      <ExternalLink className="ml-2 h-4 w-4" />
+                      Prenota
                     </a>
                   </Button>
                 </CardContent>

@@ -23,7 +23,8 @@ export interface Apartment {
   }
   distances: { name: string; value: string }[]
   reviews: { name: string; flag: string; text: string }[]
-  bookingUrl: string
+  /** Messaggio WhatsApp precompilato per la prenotazione di questa struttura */
+  whatsappBookingMessage: string
   images: string[]
 }
 
@@ -84,7 +85,8 @@ export const apartment1: Apartment = {
       text: "Casa bellissima, molto accogliente e proprietari davvero molto disponibili e simpatici!",
     },
   ],
-  bookingUrl: "https://www.booking.com/hotel/it/praia-guest-house-1.it.html",
+  whatsappBookingMessage:
+    "Ciao Giuseppe, vorrei prenotare o avere informazioni su Praia Guest House 1 (Via Giuseppe Verdi, 35, Praia a Mare).",
   images: [
     "/images/Casa1-Salone.jpg",
     "/images/Casa1-Salonefoto2.jpg",
@@ -142,7 +144,8 @@ export const apartment2: Apartment = {
       text: "Struttura nuova, pulita e molto accogliente. Posizione eccezionale, a pochi metri dal mare e dal viale di Praia. Proprietario molto gentile e disponibile, consiglio vivamente.",
     },
   ],
-  bookingUrl: "https://www.booking.com/hotel/it/praia-guest-house-2.it.html",
+  whatsappBookingMessage:
+    "Ciao Giuseppe, vorrei prenotare o avere informazioni su Praia Guest House 2 (Via P. Longo 164, Praia a Mare).",
   images: [
     "/images/Casa2-Salone.jpg",
     "/images/Casa2-CameraDaLetto.jpg",
