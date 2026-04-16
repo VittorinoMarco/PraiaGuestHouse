@@ -14,6 +14,29 @@ const navLinks = [
 
 const whatsappHref = buildWhatsAppUrl()
 
+function BrandLogo({
+  className,
+  imgClassName,
+}: {
+  className?: string
+  imgClassName: string
+}) {
+  return (
+    <picture className={cn("inline-block min-w-0", className)}>
+      <source srcSet="/branding/logo-full.webp" type="image/webp" />
+      <img
+        src="/branding/logo-full.png"
+        alt="Praia Guest House"
+        width={268}
+        height={83}
+        className={imgClassName}
+        loading="eager"
+        decoding="async"
+      />
+    </picture>
+  )
+}
+
 export function Header() {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
@@ -53,17 +76,24 @@ export function Header() {
         <div
           className="absolute inset-3 sm:inset-5 flex flex-col rounded-2xl bg-[#FAF9F7] shadow-xl ring-1 ring-stone-200/60 motion-reduce:animate-none animate-[pg-menu-panel_0.3s_ease-out_both]"
         >
-          <div className="flex justify-end p-4">
+          <div className="flex items-center justify-between gap-3 px-4 pt-4 pb-2">
+            <a
+              href="#"
+              className="min-w-0 flex-1 py-1"
+              onClick={() => setOpen(false)}
+            >
+              <BrandLogo imgClassName="h-8 w-auto max-w-[min(200px,55vw)] object-contain object-left" />
+            </a>
             <button
               type="button"
-              className="p-2 rounded-lg text-stone-600 hover:bg-stone-200/60 transition-colors"
+              className="shrink-0 p-2 rounded-lg text-stone-600 hover:bg-stone-200/60 transition-colors"
               onClick={() => setOpen(false)}
               aria-label="Chiudi menu"
             >
               <X size={28} strokeWidth={1.5} />
             </button>
           </div>
-          <nav className="flex-1 flex flex-col items-center justify-center gap-1 px-8 pb-16 -mt-8">
+          <nav className="flex-1 flex flex-col items-center justify-center gap-1 px-8 pb-16 -mt-2">
             {navLinks.map((link) => (
               <a
                 key={link.href}
@@ -108,11 +138,11 @@ export function Header() {
         <a
           href="#"
           className={cn(
-            "font-medium tracking-tight text-lg transition-colors",
-            isOverHero ? "text-white" : "text-stone-900"
+            "flex items-center shrink-0 min-w-0 -my-1 transition-[filter]",
+            isOverHero && "drop-shadow-[0_2px_12px_rgba(0,0,0,0.55)]"
           )}
         >
-          Praia Guest House
+          <BrandLogo imgClassName="h-7 w-auto sm:h-8 md:h-9 lg:h-10 max-w-[min(240px,62vw)] object-contain object-left" />
         </a>
 
         <nav className="hidden md:flex items-center gap-8">
